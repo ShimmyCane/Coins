@@ -69,7 +69,7 @@ const learnState={i:0,tf:{},hints:{},stars:0};
 const coinSrc=f=>`assets/${f.startsWith('raw/')?f:'images/'+encodeURIComponent(f)}`;
 
 function renderLearnPage(){
- return `<header class="learn-hero"><div><h2>🪙 Coin Club</h2><p>Flip through the cards, Athena!</p></div><div class="learn-stars" id="learnStars"></div></header>
+ return `<header class="learn-hero"><div><h2>🪙 Coin Club</h2><p>Flip through the cards!</p></div><div class="learn-stars" id="learnStars"></div></header>
  <div id="deck"></div>
  <h3 class="gallery-title">✨ Tap a coin to flip it!</h3>
  <div class="gallery" id="gallery">${GALLERY.map(([name,value,front,back,color],i)=>`<button class="coin3d" data-learn="flip" style="--c:${color};--d:${i*.35}s" aria-label="Flip the ${name}">

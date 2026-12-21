@@ -8,7 +8,8 @@ const COINS=[
  {k:'S',name:'Dollar',pl:'dollars',v:100,d:26.5,a:'#f1d56a',b:'#a4811a',t:'$1',l:'w'}];
 const KEYS=COINS.map(c=>c.k), BK=Object.fromEntries(COINS.map(c=>[c.k,c]));
 const zero=()=>Object.fromEntries(KEYS.map(k=>[k,0]));
-const S={ttH:420,sorted:false,labels:[],open:['walk'],page:'coins',crystalStyle:'spiky',crystalPalette:'jewel',crystalPage:0,crystalBodies:new Map(),quizAnswers:{},amount:100,count:50,enabled:{P:1,N:1,D:1,Q:1,H:0,S:0},combo:zero(),table:[],found:new Set(),
+let ctxPage=null;
+const S={ttH:420,sorted:false,labels:[],open:['walk'],page:'start',crystalStyle:'spiky',crystalPalette:'jewel',crystalPage:0,crystalBodies:new Map(),quizAnswers:{},amount:100,count:50,enabled:{P:1,N:1,D:1,Q:1,H:0,S:0},combo:zero(),table:[],found:new Set(),
  hist:[{label:'start',combo:zero()}],peel:[],ghost:null,
  predictOn:false,settings:false,pred:null,streak:0,reveal:false,uid:0};
 const NM=200, AM=1000;

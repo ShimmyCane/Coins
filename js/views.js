@@ -3,7 +3,6 @@ function renderBar(){
  $('#bar').innerHTML=`<span>${COINS.map(c=>`<button class="chip ${S.enabled[c.k]?'on':''}" data-act="toggle" data-arg="${c.k}">${icon(c.k,22)}${c.name}</button>`).join(' ')}</span>
  <button class="btn alt" data-act="fewer">◀ Fewer types</button><button class="btn alt" data-act="more">More types ▶</button>
  <label><input type="checkbox" data-in="predict" ${S.predictOn?'checked':''}> Predict first</label>`;
- $('#bar').classList.toggle('show',S.settings);$('#gear').classList.toggle('on',S.settings);
  $('#actions').innerHTML=`<label>Amount <input type="number" min="1" max="${AM}" value="${S.amount}" data-in="amount">¢ <span class="muted">${fmt(S.amount)}</span></label>
  <label>Coins <input type="number" min="1" max="${NM}" value="${S.count}" data-in="count"></label>
  <button class="btn" data-act="surprise">🎲 Surprise me</button>
