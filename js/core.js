@@ -26,9 +26,8 @@ const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function buildDefs(){
  let h='';
  COINS.forEach(c=>{
-  h+=`<radialGradient id="g-${c.k}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></radialGradient>`;
   const fs=c.t.length>2?.52:.7;
-  h+=`<symbol id="coin-${c.k}" viewBox="-1 -1 2 2"><circle r=".96" fill="url(#g-${c.k})" stroke="#0005" stroke-width=".05"/><circle r=".76" fill="none" stroke="#0003" stroke-width=".04"/><text y=".24" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#0008" font-family="system-ui">${c.t}</text></symbol>`;
+  h+=`<symbol id="coin-${c.k}" viewBox="-1 -1 2 2"><circle r=".96" fill="${c.a}" stroke="#0005" stroke-width=".05"/><circle r=".76" fill="none" stroke="#0003" stroke-width=".04"/><text y=".24" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#0008" font-family="system-ui">${c.t}</text></symbol>`;
  });
  $('#defs').innerHTML=h;
 }

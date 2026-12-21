@@ -1,4 +1,4 @@
-const FACT_COLORS=[['#ff9a8b','#ff6a88'],['#a18cd1','#6a82fb'],['#43e97b','#14b8a6'],['#f6d365','#fda085'],['#4facfe','#00c6fb'],['#f093fb','#f5576c'],['#fbc2eb','#a6c1ee'],['#84fab0','#4facfe']];
+const FACT_COLORS=[['var(--accent)','var(--ink)'],['var(--accent2)','var(--ink)'],['var(--accent3)','var(--ink)'],['var(--danger)','#fff']];
 const DECK = [
   {t:'fact',icon:'🪙',stat:'100',unit:'pennies make $1',title:'A dollar of pennies',text:'That is a LOT of coins! One dollar in pennies is 100 separate coins.'},
   {t:'fact',icon:'💰',stat:'4',unit:'quarters make $1',title:'Four coins = a dollar',text:'Four quarters can turn into one whole dollar.'},
@@ -58,12 +58,12 @@ const DECK = [
   {t:'wonder',icon:'🏆',q:'What is the fewest number of coins you can use to make 99¢?',hint:'Start by thinking about quarters.'},
 ];
 const GALLERY=[
- ['Penny','1¢','penny front.jpg','penny back.jpg','#ff9a8b'],
- ['Nickel','5¢','nickel front.jpg','raw/2025-jefferson-nickel-uncirculated-reverse.jpg','#a18cd1'],
- ['Dime','10¢','dime front.jpg','dime back.jpg','#4facfe'],
- ['Quarter','25¢','quarter front.jpg','quarter back.jpg','#43e97b'],
- ['Half dollar','50¢','half front.jpg','half back','#f6d365'],
- ['Dollar','$1','dollar front.jpg','dollar back.jpg','#f093fb']
+ ['Penny','1¢','penny front.jpg','penny back.jpg'],
+ ['Nickel','5¢','nickel front.jpg','raw/2025-jefferson-nickel-uncirculated-reverse.jpg'],
+ ['Dime','10¢','dime front.jpg','dime back.jpg'],
+ ['Quarter','25¢','quarter front.jpg','quarter back.jpg'],
+ ['Half dollar','50¢','half front.jpg','half back'],
+ ['Dollar','$1','dollar front.jpg','dollar back.jpg']
 ];
 const learnState={i:0,tf:{},hints:{},stars:0};
 const coinSrc=f=>`assets/${f.startsWith('raw/')?f:'images/'+encodeURIComponent(f)}`;
@@ -72,7 +72,7 @@ function renderLearnPage(){
  return `<header class="learn-hero"><div><h2>🪙 Coin Club</h2><p>Flip through the cards!</p></div><div class="learn-stars" id="learnStars"></div></header>
  <div id="deck"></div>
  <h3 class="gallery-title">✨ Tap a coin to flip it!</h3>
- <div class="gallery" id="gallery">${GALLERY.map(([name,value,front,back,color],i)=>`<button class="coin3d" data-learn="flip" style="--c:${color};--d:${i*.35}s" aria-label="Flip the ${name}">
+ <div class="gallery" id="gallery">${GALLERY.map(([name,value,front,back],i)=>`<button class="coin3d" data-learn="flip" style="--d:${i*.35}s" aria-label="Flip the ${name}">
   <span class="coin-inner"><img class="face front" src="${coinSrc(front)}" alt="${name} obverse"><img class="face back" src="${coinSrc(back)}" alt="${name} reverse"></span>
   <b>${name}</b><small>${value}</small></button>`).join('')}</div>`;
 }

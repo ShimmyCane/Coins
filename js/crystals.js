@@ -3,9 +3,9 @@ const CRYSTAL_STYLES=[
  ['spiky','Spiky prism'],['snowflake','Snowflake'],['gem','Gem']
 ];
 const CRYSTAL_THEMES={
- jewel:{label:'Jewel box',bg:['#fdf4ff','#e4ecff'],ink:'#2b2a4a',shadow:'rgba(60,40,100,.2)',c:{P:'#e5484d',N:'#f5a623',D:'#2fbf71',Q:'#2f80ed',H:'#8e44ec',S:'#ff5fa2'}},
- candy:{label:'Candy',bg:['#fff0f6','#fff8dc'],ink:'#6b2a4a',shadow:'rgba(160,60,100,.18)',c:{P:'#ff6b9d',N:'#ffc233',D:'#4fd6a0',Q:'#5ab0ff',H:'#b388ff',S:'#ff8a5b'}},
- aurora:{label:'Aurora',bg:['#0b1030','#14506a'],ink:'#e8f4ff',shadow:'rgba(0,0,0,.35)',c:{P:'#7cffcb',N:'#4ee1ff',D:'#6f8bff',Q:'#b36bff',H:'#ff6bd6',S:'#ffe96b'}}
+ jewel:{label:'Jewel box',bg:['#fffdf6','#fffdf6'],ink:'#2b2a4a',shadow:'rgba(60,40,100,.2)',c:{P:'#e5484d',N:'#f5a623',D:'#2fbf71',Q:'#2f80ed',H:'#8e44ec',S:'#ff5fa2'}},
+ candy:{label:'Candy',bg:['#fffdf6','#fffdf6'],ink:'#6b2a4a',shadow:'rgba(160,60,100,.18)',c:{P:'#ff6b9d',N:'#ffc233',D:'#4fd6a0',Q:'#5ab0ff',H:'#b388ff',S:'#ff8a5b'}},
+ aurora:{label:'Aurora',bg:['#111','#111'],ink:'#e8f4ff',shadow:'rgba(0,0,0,.35)',c:{P:'#7cffcb',N:'#4ee1ff',D:'#6f8bff',Q:'#b36bff',H:'#ff6bd6',S:'#ffe96b'}}
 };
 const CRYSTAL_PALETTES=Object.entries(CRYSTAL_THEMES).map(([id,th])=>[id,th.label]);
 const CRYSTAL_COLORS=Object.fromEntries(Object.entries(CRYSTAL_THEMES).map(([id,th])=>[id,th.c]));
@@ -75,7 +75,7 @@ function mountCrystals(){
  const canvas=$('#crystalCanvas');
  if(!canvas)return;
  const ctx=canvas.getContext('2d');
- const theme=crystalTheme();canvas.style.background=`linear-gradient(160deg,${theme.bg[0]},${theme.bg[1]})`;
+ const theme=crystalTheme();canvas.style.background=theme.bg[0];
  const list=sols().slice(S.crystalPage*CRYSTAL_PAGE_SIZE,(S.crystalPage+1)*CRYSTAL_PAGE_SIZE);
  const keys=new Set(list.map(ckey));
  for(const key of S.crystalBodies.keys())if(!keys.has(key))S.crystalBodies.delete(key);
@@ -148,7 +148,7 @@ function mountCrystals(){
      const f=b/(Math.min(5,branches)+1),bl=len*(.45-.25*f)*(.6+p),bx=ux*len*f,by=uy*len*f;
      [-1,1].forEach(s=>{const ba=a+s*.8;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+Math.cos(ba)*bl,by+Math.sin(ba)*bl);ctx.stroke()});
     }
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ux*len,uy*len,2+3*Math.sqrt(p),0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#111';ctx.beginPath();ctx.arc(ux*len,uy*len,2+3*Math.sqrt(p),0,Math.PI*2);ctx.fill();
    });
    ctx.fillStyle=color;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,r*.16+3,0,Math.PI*2);ctx.fill();ctx.stroke();
   }else if(style==='spiky'){
@@ -195,7 +195,7 @@ function mountCrystals(){
   ctx.restore();
   ctx.fillStyle=crystalTheme().ink;ctx.font='11px system-ui';ctx.textAlign='center';
   ctx.fillText(types.map(k=>`${BK[k].l}${solution[k]}`).join(' '),body.x,body.y+r+16);
-  if(ckey(S.combo)===body.key){ctx.strokeStyle='#e03';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(body.x,body.y,r+5,0,Math.PI*2);ctx.stroke()}
+  if(ckey(S.combo)===body.key){ctx.strokeStyle='#d62c20';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(body.x,body.y,r+5,0,Math.PI*2);ctx.stroke()}
  }
  function frame(now){
   if(!canvas.isConnected||S.page!=='crystals'){stopCrystals();return}
