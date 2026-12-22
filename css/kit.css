@@ -17,6 +17,7 @@
 .kit-gear:focus-visible, .kit-btn:focus-visible, .kit-mini:focus-visible, .kit-close:focus-visible, .kit-text:focus-visible, .kit-select:focus-visible {
   outline: 3px solid var(--kit-accent); outline-offset: 2px;
 }
+.kit-gear.kit-docked { position: static; width: 56px; height: 56px; box-shadow: 0 4px 0 var(--kit-line); }
 .kit-scrim { position: fixed; inset: 0; z-index: 890; background: rgba(0, 0, 0, 0.18); }
 .kit-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 910;
