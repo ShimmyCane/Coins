@@ -33,8 +33,8 @@ function coinG(c){return `<g class="tcoin" data-id="${c.id}" style="cursor:grab;
 function renderTable(){
  syncTable();
  if(!S.table.length)S.ttH=TH;const H=S.ttH;$('#tt').setAttribute('viewBox','0 0 '+TW+' '+H);
- $('#tt').innerHTML=`<rect id="ttbg" width="${TW}" height="${H}" fill="#1f6b46"/><rect id="ttbd" x="6" y="6" width="${TW-12}" height="${H-12}" rx="14" fill="none" stroke="#fff3" stroke-width="3"/>`+(S.sorted?S.labels.map(l=>`<text class="tlabel" x="${l.x}" y="${l.y}" fill="#fff" font-size="13" font-weight="600">${l.text}</text>`).join('')+sumSvg(H):'')+
-  (S.table.length?'':`<text x="${TW/2}" y="215" text-anchor="middle" fill="#fff6" font-size="22">Drag coins here from the tray</text>`)+
+ $('#tt').innerHTML=`<rect id="ttbg" width="${TW}" height="${H}" fill="#2a9d8f"/><rect id="ttbd" x="6" y="6" width="${TW-12}" height="${H-12}" rx="14" fill="none" stroke="#111" stroke-width="3"/>`+(S.sorted?S.labels.map(l=>`<text class="tlabel" x="${l.x}" y="${l.y}" fill="#111" font-size="13" font-weight="600">${l.text}</text>`).join('')+sumSvg(H):'')+
+  (S.table.length?'':`<text x="${TW/2}" y="215" text-anchor="middle" fill="#111" font-size="22">Drag coins here from the tray</text>`)+
   S.table.map(coinG).join('');
  const c=S.combo;
  $('#tray').innerHTML=en().map(k=>`<div class="tray-coin" data-k="${k}">${icon(k,34)}<b>×${c[k]}</b></div>`).join('')+
@@ -82,8 +82,8 @@ document.addEventListener('dblclick',e=>{const tc=e.target.closest('.tcoin');if(
 function sumSvg(H){
  const v=S.sum||[];if(!v.length)return '';
  const x=TW-26,n=v.length,top=H-24-n*20-8;
- let s=v.map((a,i)=>`<text class="tlabel" x="${x}" y="${top+i*20+14}" text-anchor="end" fill="#fff" font-size="15" font-weight="600">${n>1&&i===n-1?'+ ':''}${fmt(a)}</text>`).join('');
- s+=`<line class="tlabel" x1="${x-90}" x2="${x+2}" y1="${top+n*20+2}" y2="${top+n*20+2}" stroke="#fff" stroke-width="2"/>`;
- s+=`<text class="tlabel" x="${x}" y="${top+n*20+22}" text-anchor="end" fill="#fff" font-size="16" font-weight="700">${fmt(v.reduce((p,q)=>p+q,0))}</text>`;
+ let s=v.map((a,i)=>`<text class="tlabel" x="${x}" y="${top+i*20+14}" text-anchor="end" fill="#111" font-size="15" font-weight="600">${n>1&&i===n-1?'+ ':''}${fmt(a)}</text>`).join('');
+ s+=`<line class="tlabel" x1="${x-90}" x2="${x+2}" y1="${top+n*20+2}" y2="${top+n*20+2}" stroke="#111" stroke-width="2"/>`;
+ s+=`<text class="tlabel" x="${x}" y="${top+n*20+22}" text-anchor="end" fill="#111" font-size="16" font-weight="700">${fmt(v.reduce((p,q)=>p+q,0))}</text>`;
  return s;
 }

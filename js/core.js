@@ -8,7 +8,8 @@ const COINS=[
  {k:'S',name:'Dollar',pl:'dollars',v:100,d:26.5,a:'#f1d56a',b:'#a4811a',t:'$1',l:'w'}];
 const KEYS=COINS.map(c=>c.k), BK=Object.fromEntries(COINS.map(c=>[c.k,c]));
 const zero=()=>Object.fromEntries(KEYS.map(k=>[k,0]));
-const S={ttH:420,sorted:false,labels:[],open:['walk'],page:'coins',crystalStyle:'spiky',crystalPalette:'jewel',crystalPage:0,crystalBodies:new Map(),quizAnswers:{},amount:100,count:50,enabled:{P:1,N:1,D:1,Q:1,H:0,S:0},combo:zero(),table:[],found:new Set(),
+let ctxPage=null;
+const S={ttH:420,sorted:false,labels:[],open:['walk'],page:'start',crystalStyle:'spiky',crystalPalette:'jewel',crystalPage:0,crystalBodies:new Map(),quizAnswers:{},amount:100,count:50,enabled:{P:1,N:1,D:1,Q:1,H:0,S:0},combo:zero(),table:[],found:new Set(),
  hist:[{label:'start',combo:zero()}],peel:[],ghost:null,
  predictOn:false,settings:false,pred:null,streak:0,reveal:false,uid:0};
 const NM=200, AM=1000;
@@ -25,9 +26,8 @@ const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function buildDefs(){
  let h='';
  COINS.forEach(c=>{
-  h+=`<radialGradient id="g-${c.k}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></radialGradient>`;
   const fs=c.t.length>2?.52:.7;
-  h+=`<symbol id="coin-${c.k}" viewBox="-1 -1 2 2"><circle r=".96" fill="url(#g-${c.k})" stroke="#0005" stroke-width=".05"/><circle r=".76" fill="none" stroke="#0003" stroke-width=".04"/><text y=".24" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#0008" font-family="system-ui">${c.t}</text></symbol>`;
+  h+=`<symbol id="coin-${c.k}" viewBox="-1 -1 2 2"><circle r=".96" fill="${c.a}" stroke="#0005" stroke-width=".05"/><circle r=".76" fill="none" stroke="#0003" stroke-width=".04"/><text y=".24" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#0008" font-family="system-ui">${c.t}</text></symbol>`;
  });
  $('#defs').innerHTML=h;
 }

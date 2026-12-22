@@ -17,7 +17,7 @@ document.addEventListener('click',e=>{
  const a=el.dataset.act,g=el.dataset.arg,c=S.combo;
  switch(a){
   case'page':S.page=g;renderAll();break;
-  case'settings':S.settings=!S.settings;renderBar();break;
+  case'startSurprise':S.page='coins';surprise();break;
   case'tab':S.open=S.open.includes(g)?S.open.filter(x=>x!==g):[...S.open,g];renderRight();break;
   case'arrange':arrange();break;
   case'reset':setCombo(zero(),'clear');S.table=[];renderAll();break;
@@ -72,7 +72,9 @@ function renderAll(){
  $('#coinPage').hidden=S.page!=='coins';
  $('#crystalPage').hidden=S.page!=='crystals';
  $('#learnPage').hidden=S.page!=='learn';
- document.querySelector('.shared-actions').hidden=S.page==='learn';
+ document.querySelector('.shared-actions').hidden=S.page==='learn'||S.page==='start';
+ $('#startPage').hidden=S.page!=='start';
+ if(window.Kit&&S.page!==ctxPage){ctxPage=S.page;Kit.setContext({start:'Start here',coins:'Coin Combinations',crystals:'Crystal Garden',learn:'Coin Club'}[S.page]||'Whole site')}
  if(!$('#learnPage').dataset.mounted){$('#learnPage').innerHTML=renderLearnPage();$('#learnPage').dataset.mounted='true';renderDeck()}
  if(S.page==='crystals'){$('#crystalPage').innerHTML=renderCrystalPage();mountCrystals()}
  else stopCrystals();

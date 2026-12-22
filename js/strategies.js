@@ -69,9 +69,9 @@ function pBounds(){
  else verdict=w?`Possible! ${w} way${w===1?'':'s'}.`:'In range, but there is a gap — no combination hits exactly this count.';
  const mx=isFinite(mm.max)?mm.max:N,top=Math.max(mx,N)+1,W=520,X=n=>20+n/top*(W-40);
  let svg=`<svg viewBox="0 0 ${W} 70" width="100%"><line x1="20" y1="35" x2="${W-20}" y2="35" stroke="#999"/>`;
- if(isFinite(mm.min))svg+=`<rect x="${X(mm.min)}" y="28" width="${X(mm.max)-X(mm.min)}" height="14" fill="#cfe3ff"/>`;
- okList.filter(n=>n<=top).forEach(n=>svg+=`<circle cx="${X(n)}" cy="35" r="3" fill="#2e9d46"/>`);
- svg+=`<path d="M${X(N)} 30 l-6 -12 h12z" fill="#e03"/><text x="${X(N)}" y="62" text-anchor="middle" font-size="12">${N}</text>`;
+ if(isFinite(mm.min))svg+=`<rect x="${X(mm.min)}" y="28" width="${X(mm.max)-X(mm.min)}" height="14" fill="#ffb703"/>`;
+ okList.filter(n=>n<=top).forEach(n=>svg+=`<circle cx="${X(n)}" cy="35" r="3" fill="#2a9d8f"/>`);
+ svg+=`<path d="M${X(N)} 30 l-6 -12 h12z" fill="#d62c20"/><text x="${X(N)}" y="62" text-anchor="middle" font-size="12">${N}</text>`;
  if(isFinite(mm.min))svg+=`<text x="${X(mm.min)}" y="62" text-anchor="middle" font-size="11">min ${mm.min}</text><text x="${X(mm.max)}" y="14" text-anchor="middle" font-size="11">max ${mm.max}</text>`;
  svg+='</svg>';
  return `<h3>Bounds</h3><div class="row"><b class="${w?'pos':'neg'}">${verdict}</b></div>${svg}
@@ -98,7 +98,7 @@ function pBalance(){
  const d=k=>BK[k].v-avg,pull=k=>d(k)*c[k];
  const under=-ks.reduce((s,k)=>s+Math.min(0,pull(k)),0),over=ks.reduce((s,k)=>s+Math.max(0,pull(k)),0),mx=Math.max(1,under,over);
  const bal=Math.abs(under-over)<1e-9&&n>0;
- const bar=(v,col,right)=>`<div style="height:22px;background:#eee;border-radius:6px;display:flex;justify-content:${right?'flex-start':'flex-end'}"><div style="width:${v/mx*100}%;background:${col};border-radius:6px"></div></div>`;
+ const bar=(v,col,right)=>`<div style="height:22px;background:#fffdf6;border:2px solid #111;border-radius:6px;display:flex;justify-content:${right?'flex-start':'flex-end'}"><div style="width:${v/mx*100}%;background:${col};border-radius:6px"></div></div>`;
  let ratios='';
  const lows=ks.filter(k=>BK[k].v<avg),highs=ks.filter(k=>BK[k].v>avg);
  lows.forEach(lo=>highs.forEach(hi=>{
@@ -108,7 +108,7 @@ function pBalance(){
  <p class="muted">${N} coins worth ${fmt(A)} means the <b>average coin is ${(avg).toFixed(2)}¢</b>. Coins worth less pull the average down; coins worth more pull it up. A solution is when the pulls cancel out.</p>
  <table><tr><th>Coin</th><th>vs. average</th><th>You have</th><th>Pull</th></tr>
  ${ks.map(k=>`<tr><td>${icon(k,18)} ${BK[k].t}</td><td class="${d(k)<0?'neg':'pos'}">${d(k)>0?'+':''}${d(k).toFixed(2)}¢ each</td><td>${c[k]}</td><td class="${d(k)<0?'neg':'pos'}">${c[k]?(pull(k)>0?'+':'')+pull(k).toFixed(1):'–'}</td></tr>`).join('')}</table>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px"><div class="muted" style="text-align:right">Pull down: ${under.toFixed(1)}</div><div class="muted">Pull up: ${over.toFixed(1)}</div>${bar(under,'#e59a77',false)}${bar(over,'#58b862',true)}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px"><div class="muted" style="text-align:right">Pull down: ${under.toFixed(1)}</div><div class="muted">Pull up: ${over.toFixed(1)}</div>${bar(under,'#d62c20',false)}${bar(over,'#2a9d8f',true)}</div>
  <p>${bal?`<b class="pos">⚖️ Balanced! Your coins average exactly ${avg.toFixed(2)}¢.</b>${n!==N?` (But you need ${N} coins, you have ${n}.)`:''}`:`Not balanced yet — add ${under>over?'higher-value':'lower-value'} coins.`}</p>
  <b>Why the odd ratios?</b><p class="muted">A coin far from the average has a bigger pull, so fewer of them balance many small ones. Each line compares one coin below average with one above:</p>
  <ul>${ratios||'<li class="muted">Needs coins both below and above the average.</li>'}</ul>`;
@@ -152,16 +152,16 @@ function famAnimate(d){
   if(!host){S._fam=false;setCombo(target,'family move');arrange(0);return}
   const cols=16,pitch=26;
   let y=6;const rows=ks.map(k=>{const n=Math.max(c[k],target[k]),h=Math.ceil(n/cols)*pitch+22,r={k,y,h};y+=h+4;return r});
-  let svg=`<svg viewBox="0 0 440 ${y+2}" style="width:100%;background:#1f6b46;border-radius:10px;margin:8px 0">`;
+  let svg=`<svg viewBox="0 0 440 ${y+2}" style="width:100%;background:#2a9d8f;border-radius:10px;margin:8px 0">`;
   const coins=[];
   rows.forEach(r=>{
    const k=r.k,b=c[k],a=target[k],diff=a-b;
-   svg+=`<text x="10" y="${r.y+13}" fill="#fff" font-size="12" font-weight="700">${BK[k].pl}: ${b}${diff?` → ${a}`:''}</text>`+
-    (diff?`<text x="430" y="${r.y+13}" text-anchor="end" fill="${diff>0?'#9ff0a8':'#ffb59a'}" font-size="12" font-weight="700">${diff>0?'+':''}${diff}</text>`:'');
+   svg+=`<text x="10" y="${r.y+13}" fill="#111" font-size="12" font-weight="700">${BK[k].pl}: ${b}${diff?` → ${a}`:''}</text>`+
+    (diff?`<text x="430" y="${r.y+13}" text-anchor="end" fill="${diff>0?'#111':'#111'}" font-size="12" font-weight="700">${diff>0?'+':''}${diff}</text>`:'');
    for(let i=0;i<Math.max(a,b);i++){
     const x=20+(i%cols)*pitch,yy=r.y+30+Math.floor(i/cols)*pitch,kind=i<Math.min(a,b)?'stay':i<b?'leave':'join';
-    if(kind==='leave')svg+=`<circle cx="${x}" cy="${yy}" r="10" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" id="fd${coins.length}" opacity="0"/>`;
-    svg+=`<g id="fc${coins.length}" transform="translate(${x},${yy})"><g transform="scale(10)"><use href="#coin-${k}" x="-1" y="-1" width="2" height="2"/></g>${kind==='join'?'<circle r="12" fill="none" stroke="#6ee27d" stroke-width="2.5"/>':''}</g>`;
+    if(kind==='leave')svg+=`<circle cx="${x}" cy="${yy}" r="10" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="3 3" id="fd${coins.length}" opacity="0"/>`;
+    svg+=`<g id="fc${coins.length}" transform="translate(${x},${yy})"><g transform="scale(10)"><use href="#coin-${k}" x="-1" y="-1" width="2" height="2"/></g>${kind==='join'?'<circle r="12" fill="none" stroke="#111" stroke-width="2.5"/>':''}</g>`;
     coins.push({kind,x,yy});
    }
   });

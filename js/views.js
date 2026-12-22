@@ -3,7 +3,6 @@ function renderBar(){
  $('#bar').innerHTML=`<span>${COINS.map(c=>`<button class="chip ${S.enabled[c.k]?'on':''}" data-act="toggle" data-arg="${c.k}">${icon(c.k,22)}${c.name}</button>`).join(' ')}</span>
  <button class="btn alt" data-act="fewer">◀ Fewer types</button><button class="btn alt" data-act="more">More types ▶</button>
  <label><input type="checkbox" data-in="predict" ${S.predictOn?'checked':''}> Predict first</label>`;
- $('#bar').classList.toggle('show',S.settings);$('#gear').classList.toggle('on',S.settings);
  $('#actions').innerHTML=`<label>Amount <input type="number" min="1" max="${AM}" value="${S.amount}" data-in="amount">¢ <span class="muted">${fmt(S.amount)}</span></label>
  <label>Coins <input type="number" min="1" max="${NM}" value="${S.count}" data-in="count"></label>
  <button class="btn" data-act="surprise">🎲 Surprise me</button>
@@ -51,7 +50,7 @@ function pEq(){
  <div class="muted">${rest.length?`Right now: ${cur} ${cur===rhs?'✓ matches':'vs '+rhs}`:''}</div>
  ${rhs<0?'<p class="neg">The right side is negative — too many coins for this amount: impossible.</p>':''}`;
 }
-const WC={P:'#c0692f',N:'#6b7a8f',D:'#2b7de0',Q:'#7c3aed',H:'#0d9488',S:'#d4a017'};
+const WC={P:'#c0692f',N:'#6b7a8f',D:'#3a86ff',Q:'#7c3aed',H:'#0d9488',S:'#d4a017'};
 const walkSteps=c=>en().flatMap(k=>Array(c[k]).fill(k));
 function pWalk(){
  if(hidden())return '<h3>Coin Walk</h3>'+hiddenMsg;
@@ -65,7 +64,7 @@ function pWalk(){
  const xl=Math.min(xmax,ymax/minv),lo=xl<xmax?[[xmax,ymax],[xl,ymax]]:[[xmax,minv*xmax]];
  const lens=[...up,...lo].map(p=>X(p[0])+','+Y(p[1])).join(' ');
  const ts=m=>Math.max(1,Math.ceil(m/10));
- let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#faf8f0;border-radius:10px">`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#fffdf6;border-radius:10px">`;
  for(let x=0;x<=xmax;x+=ts(xmax))s+=`<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${mt}" stroke="#0001"/><text x="${X(x)}" y="${H-mb+15}" font-size="11" text-anchor="middle">${x}</text>`;
  const yt=Math.max(1,Math.ceil(ymax/8/5)*5);
  for(let y=0;y<=ymax;y+=yt)s+=`<line x1="${ml}" y1="${Y(y)}" x2="${W-mr}" y2="${Y(y)}" stroke="#0001"/><text x="${ml-6}" y="${Y(y)+4}" font-size="11" text-anchor="end">${y}¢</text>`;
@@ -76,18 +75,18 @@ function pWalk(){
   const endX=Math.min(xmax,ymax/value),endY=value*endX;
   s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(endX)}" y2="${Y(endY)}" stroke="${color}" stroke-width="1.5" stroke-dasharray="6 4" opacity=".78"><title>All ${name.toLowerCase()}s: ${value}¢ per coin</title></line>`;
  });
- s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(N)}" y2="${Y(A)}" stroke="#e03" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(N)}" y2="${Y(A)}" stroke="#d62c20" stroke-width="1.5" stroke-dasharray="2 4"/>`;
  s+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12">coins used (each step = 1 coin)</text><text x="12" y="${H/2}" font-size="12" transform="rotate(-90 12 ${H/2})" text-anchor="middle">cents so far</text>`;
  const path=(cc,col,w,op)=>{let x=0,y=0,o='';
   walkSteps(cc).forEach(k=>{const nx=x+1,ny=y+BK[k].v;
    o+=`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(nx)}" y2="${Y(ny)}" stroke="${col||WC[k]}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"><title>a ${BK[k].name.toLowerCase()}: +1 coin, +${BK[k].v}¢ (now ${nx} coins, ${ny}¢)</title></line>`;x=nx;y=ny});return o};
  if(g)s+=path(g,'#8892a6',3,.7);
  s+=path(c,null,4,1);
- s+=`<circle cx="${X(N)}" cy="${Y(A)}" r="9" fill="none" stroke="#e03" stroke-width="3"/><circle cx="${X(N)}" cy="${Y(A)}" r="3" fill="#e03"/><text x="${X(N)-12}" y="${Y(A)-12}" text-anchor="end" font-size="12" fill="#e03" font-weight="bold">target: ${N} coins = ${A}¢</text>`;
- s+=`<circle cx="${X(n)}" cy="${Y(v)}" r="5" fill="#222"/>`;
+ s+=`<circle cx="${X(N)}" cy="${Y(A)}" r="9" fill="none" stroke="#d62c20" stroke-width="3"/><circle cx="${X(N)}" cy="${Y(A)}" r="3" fill="#d62c20"/><text x="${X(N)-12}" y="${Y(A)-12}" text-anchor="end" font-size="12" fill="#d62c20" font-weight="bold">target: ${N} coins = ${A}¢</text>`;
+ s+=`<circle cx="${X(n)}" cy="${Y(v)}" r="5" fill="#111"/>`;
  s+='</svg>';
  const bar=(lab,cur,tot,fn)=>{const segs=ks.filter(k=>c[k]).map(k=>`<span style="display:inline-block;height:100%;width:${Math.min(100,fn(k)/tot*100)}%;background:${WC[k]}" title="${c[k]} ${BK[k].pl}: ${fn(k)}"></span>`).join('');
-  return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${lab}</b><span class="${cur===tot?'pos':cur>tot?'neg':''}">${cur} / ${tot} ${cur===tot?'✓ full':cur>tot?'over!':''}</span></div><div style="height:20px;background:#e8e4d6;border-radius:10px;overflow:hidden;white-space:nowrap">${segs}</div></div>`};
+  return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${lab}</b><span class="${cur===tot?'pos':cur>tot?'neg':''}">${cur} / ${tot} ${cur===tot?'✓ full':cur>tot?'over!':''}</span></div><div style="height:20px;background:#fffdf6;border-radius:10px;overflow:hidden;white-space:nowrap">${segs}</div></div>`};
  const legend=ks.map(k=>`<span style="margin-right:8px"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${WC[k]};vertical-align:-1px"></i> ${BK[k].name} <small>(+${BK[k].v}¢)</small></span>`).join('');
  const avg=(A/N).toFixed(2).replace(/\.?0+$/,''),lo2=N*minv,hi2=N*maxv;
  const fit=A<lo2?`<span class="neg">Impossible: even ${N} ${BK[ks[0]].pl} (the lowest path) already make ${lo2}¢, which is more than ${A}¢.</span>`:A>hi2?`<span class="neg">Impossible: even ${N} ${BK[ks[ks.length-1]].pl} (the highest path) make only ${hi2}¢, short of ${A}¢.</span>`:`<span class="pos">Possible in principle: ${N} coins can make anything from ${lo2}¢ (all ${BK[ks[0]].pl}) to ${hi2}¢ (all ${BK[ks[ks.length-1]].pl}), and ${A}¢ is inside that range.</span>`;
@@ -96,7 +95,7 @@ function pWalk(){
  ${bar('Coin slots used',n,N,k=>c[k])}${bar('Cents filled',v,A,k=>c[k]*BK[k].v)}
  <div class="muted" style="margin-bottom:4px">${legend}</div>
  <div class="walk-guides">${guides.map(({v:value,name,color})=>`<span style="--guide:${color}">- - ${name} · ${value}¢ per coin</span>`).join('')}</div>${s}
- <div class="card" style="background:#faf8f0;margin-top:8px"><ul class="muted" style="margin:0;padding-left:18px">
+ <div class="card" style="background:#fffdf6;margin-top:8px"><ul class="muted" style="margin:0;padding-left:18px">
  <li>Every coin is <b>one step</b>: 1 to the right (uses a coin slot) and up by its value. Hover a step to read it. Your coins are laid out smallest first.</li>
  <li>A solution is a path that ends <b>exactly on the red target</b>: ${N} steps across and ${A}¢ up. Right now you are at <b>${n} coins, ${v}¢</b>${n===N&&v===A?' — on target! ✓':n>N?' — too many coins':v>A?' — too much money':' — keep going'}.</li>
  <li>The dashed denomination guides show the steepness of all-nickel, all-dime, all-half-dollar, and all-dollar paths. The orange and purple boundary lines still show the smallest and largest enabled coins. Every path lives in the <span style="background:#9be3a8;padding:0 4px">green zone</span> between them. ${fit}</li>
@@ -110,7 +109,7 @@ function pRose(){
  const W=560,H=520,cx=W/2,cy=H/2+4,R0=170,ang=i=>-Math.PI/2+i*Math.PI/3;
  const P=(i,t)=>[cx+Math.cos(ang(i))*R0*t,cy+Math.sin(ang(i))*R0*t];
  const poly=s=>KEYS.map((k,i)=>P(i,S.enabled[k]?share(s,k):0).map(v=>v.toFixed(1)).join(',')).join(' ');
- let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#faf8f0;border-radius:10px">`;
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#fffdf6;border-radius:10px">`;
  [.25,.5,.75,1].forEach(t=>{g+=`<polygon points="${KEYS.map((k,i)=>P(i,t).join(',')).join(' ')}" fill="none" stroke="#0002"/><text x="${cx+4}" y="${cy-R0*t+12}" font-size="10" fill="#888">${Math.round(t*100)}%</text>`});
  KEYS.forEach((k,i)=>{const[x,y]=P(i,1),[lx,ly]=P(i,1.2),on=S.enabled[k];
   g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${on?'#667':'#0002'}" stroke-width="${on?2.5:1}"/>
@@ -118,27 +117,27 @@ function pRose(){
   <text x="${lx}" y="${ly+32}" text-anchor="middle" font-size="11" fill="#555">${BK[k].t}</text>`});
  const cur=ckey(c);
  list.slice(0,400).forEach(s=>{const key=ckey(s);if(key===cur)return;const f=S.found.has(key);
-  g+=`<polygon points="${poly(s)}" fill="${f?'#2e9d46':'#2b7de0'}" fill-opacity="${f?.18:.06}" stroke="${f?'#2e9d46':'#2b7de0'}" stroke-opacity="${f?.9:.45}" stroke-width="${f?2.5:1.5}" data-act="load" data-arg="${key}" style="cursor:pointer"><title>${en().filter(k=>s[k]).map(k=>s[k]+' '+BK[k].pl).join(', ')}${f?' (found)':''}</title></polygon>`});
+  g+=`<polygon points="${poly(s)}" fill="${f?'#2a9d8f':'#3a86ff'}" fill-opacity="${f?.18:.06}" stroke="${f?'#2a9d8f':'#3a86ff'}" stroke-opacity="${f?.9:.45}" stroke-width="${f?2.5:1.5}" data-act="load" data-arg="${key}" style="cursor:pointer"><title>${en().filter(k=>s[k]).map(k=>s[k]+' '+BK[k].pl).join(', ')}${f?' (found)':''}</title></polygon>`});
  const here=list.some(s=>ckey(s)===cur);
- g+=`<polygon points="${poly(c)}" fill="#e03" fill-opacity=".15" stroke="#e03" stroke-width="3.5" ${here?'':'stroke-dasharray="7 4"'} pointer-events="none"/>`;
- KEYS.forEach((k,i)=>{if(!c[k]||!S.enabled[k])return;const[x,y]=P(i,share(c,k));g+=`<circle cx="${x}" cy="${y}" r="5" fill="#e03" pointer-events="none"/><text x="${x+8}" y="${y-6}" font-size="12" font-weight="bold" fill="#e03" pointer-events="none">${c[k]}</text>`});
+ g+=`<polygon points="${poly(c)}" fill="#d62c20" fill-opacity=".15" stroke="#d62c20" stroke-width="3.5" ${here?'':'stroke-dasharray="7 4"'} pointer-events="none"/>`;
+ KEYS.forEach((k,i)=>{if(!c[k]||!S.enabled[k])return;const[x,y]=P(i,share(c,k));g+=`<circle cx="${x}" cy="${y}" r="5" fill="#d62c20" pointer-events="none"/><text x="${x+8}" y="${y-6}" font-size="12" font-weight="bold" fill="#d62c20" pointer-events="none">${c[k]}</text>`});
  g+='</svg>';
  const what=mode==='cents'?'share of the money':'share of the coins';
  return `<h3>Rose — every solution as a shape</h3>
  <div class="row"><button class="btn ${mode==='cents'?'':'alt'}" data-act="rosemode" data-arg="cents">By money (¢)</button><button class="btn ${mode==='coins'?'':'alt'}" data-act="rosemode" data-arg="coins">By coins</button></div>${g}
- <div class="card" style="background:#faf8f0;margin-top:8px"><b>${list.length} solution${list.length===1?'':'s'}, one shape each${list.length>400?' (first 400 drawn)':''}.</b>
+ <div class="card" style="background:#fffdf6;margin-top:8px"><b>${list.length} solution${list.length===1?'':'s'}, one shape each${list.length>400?' (first 400 drawn)':''}.</b>
  <ul class="muted" style="margin:4px 0 0;padding-left:18px">
  <li>Six spokes, one per coin. The farther a shape reaches along a spoke, the bigger that coin's <b>${what}</b> (${mode==='cents'?`its coins × value ÷ ${fmt(S.amount)}`:`its count ÷ ${S.count}`}).</li>
  <li>The six reaches always add up to <b>100%</b>: that is the rule ${mode==='cents'?`"the money must total ${fmt(S.amount)}"`:`"the coins must total ${S.count}"`}. Switch between money and coins to see how the same answer looks under each rule. A penny-heavy answer is spiky toward pennies by coins but small by money.</li>
- <li>Each shape is one complete answer. Hover to read it, click to load it. <span style="color:#2e9d46"><b>Green</b></span> = found, <span style="color:#2b7de0"><b>blue</b></span> = not yet, <span style="color:#e03"><b>red</b></span> = what you have now${here?'':' (dashed: not a solution yet)'}. Numbers at red corners are your coin counts.</li></ul></div>`;
+ <li>Each shape is one complete answer. Hover to read it, click to load it. <span style="color:#2a9d8f"><b>Green</b></span> = found, <span style="color:#3a86ff"><b>blue</b></span> = not yet, <span style="color:#d62c20"><b>red</b></span> = what you have now${here?'':' (dashed: not a solution yet)'}. Numbers at red corners are your coin counts.</li></ul></div>`;
 }
 function pMap(){
  if(hidden())return '<h3>Map</h3>'+hiddenMsg;
  const w=mapWin(),z=S.mapZ||0;
- const chart=(label,lo,hi,f,mark,act)=>{const n=hi-lo+1;let b=`<svg viewBox="0 0 ${n} 40" width="100%" height="60" preserveAspectRatio="none" style="background:#f3f0e4;border-radius:6px">`;
+ const chart=(label,lo,hi,f,mark,act)=>{const n=hi-lo+1;let b=`<svg viewBox="0 0 ${n} 40" width="100%" height="60" preserveAspectRatio="none" style="background:#fffdf6;border-radius:6px">`;
   let mx=1;for(let i=lo;i<=hi;i++)mx=Math.max(mx,f(i));
   for(let i=lo;i<=hi;i++){const h=f(i)>0?Math.max(2,Math.sqrt(f(i)/mx)*38):0;
-   b+=`<rect x="${i-lo}" y="${40-h}" width="1" height="${h}" fill="${i===mark?'#e03':'#2b3a67'}" data-act="${act}" data-arg="${i}" style="cursor:pointer"/>`}
+   b+=`<rect x="${i-lo}" y="${40-h}" width="1" height="${h}" fill="${i===mark?'#d62c20':'#111'}" data-act="${act}" data-arg="${i}" style="cursor:pointer"/>`}
   return `<div class="muted">${label}</div>`+b+'</svg>'};
  return `<h3>Problem Map</h3>
  <div class="row"><button class="btn alt" data-act="mapzoom" data-arg="-1" ${z<=0?'disabled':''}>＋ Zoom in</button><button class="btn alt" data-act="mapzoom" data-arg="1" ${z>=3?'disabled':''}>－ Zoom out</button><span class="muted">${w.a1-w.a0+1} amounts × ${w.n1-w.n0+1} coin counts, centred on your problem</span></div>
@@ -157,7 +156,7 @@ function mapWin(){
 function drawMap(){
  const cv=$('#map'),x=cv.getContext('2d'),w=mapWin(),cols=w.a1-w.a0+1,rows=w.n1-w.n0+1,cw=600/cols,ch=400/rows;let mx=1;
  for(let n=w.n0;n<=w.n1;n++)for(let a=w.a0;a<=w.a1;a++)mx=Math.max(mx,ways(n,a));
- x.fillStyle='#222';x.fillRect(0,0,600,400);
+ x.fillStyle='#111';x.fillRect(0,0,600,400);
  for(let n=w.n0;n<=w.n1;n++)for(let a=w.a0;a<=w.a1;a++){const v=ways(n,a);if(!v)continue;
   const t=Math.log(v+1)/Math.log(mx+1);x.fillStyle=`hsl(${220-t*170},80%,${35+t*25}%)`;{const X0=Math.floor((a-w.a0)*cw),Y0=Math.floor((w.n1-n)*ch);x.fillRect(X0,Y0,Math.floor((a-w.a0+1)*cw)-X0+1,Math.floor((w.n1-n+1)*ch)-Y0+1)}}
  x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect((S.amount-w.a0)*cw-1,(w.n1-S.count)*ch-1,Math.max(cw,6)+2,Math.max(ch,6)+2);
